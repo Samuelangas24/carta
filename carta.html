@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para ti ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffd1dc; /* Rosa Pastel */
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            background-color: #ffffff;
+            width: 350px;
+            max-height: 90vh; /* Altura máxima de la tarjeta */
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+            overflow-y: auto; /* IMPORTANTE: Permite bajar si el contenido es largo */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        h1 {
+            color: #ff6b81;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        /* Botones Si/No */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 10px;
+            width: 100%;
+            min-height: 50px;
+        }
+
+        button {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+            margin: 5px;
+        }
+
+        #btnSi {
+            background-color: #ff6b81;
+            color: white;
+            box-shadow: 0 4px 6px rgba(255, 107, 129, 0.3);
+        }
+
+        #btnSi:hover {
+            background-color: #ff4757;
+            transform: scale(1.05);
+        }
+
+        #btnNo {
+            background-color: #f1f2f6;
+            color: #333;
+            position: absolute;
+        }
+        
+        .dummy-btn {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* --- PANTALLA 2: FOTO Y BOTÓN --- */
+        #pantalla-foto {
+            display: none; /* Oculto al inicio */
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        /* CORRECCIÓN DE LA IMAGEN: Evita que sea gigante */
+        #imagen-final {
+            width: auto;
+            max-width: 100%;
+            max-height: 250px; /* Altura máxima fija para que quepa el botón */
+            border-radius: 10px;
+            margin: 15px 0;
+            object-fit: contain;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* BOTÓN LÉEME */
+        #btnLeeme {
+            background-color: #a29bfe; /* Lila */
+            color: white;
+            width: 80%;
+            padding: 12px;
+            margin-top: 10px;
+            display: block; /* Asegura que se comporte como bloque */
+            animation: palpitar 2s infinite;
+        }
+
+        /* --- PANTALLA 3: CARTA --- */
+        #pantalla-carta {
+            display: none;
+            text-align: left;
+            width: 100%;
+        }
+
+        .texto-carta {
+            font-family: 'Georgia', serif;
+            color: #444;
+            line-height: 1.5;
+            font-size: 15px;
+            margin-top: 10px;
+            white-space: pre-wrap; 
+        }
+
+        @keyframes palpitar {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="tarjeta">
+        
+        <div id="pantalla-pregunta">
+            <h1 id="pregunta">¿Quieres ser mi San Valentín?</h1>
+            <div class="btn-group">
+                <button id="btnSi">¡Sí!</button>
+                <button class="dummy-btn">No</button> 
+            </div>
+            <button id="btnNo">No</button>
+        </div>
+
+        <div id="pantalla-foto">
+            <p style="color: #ff6b81; font-size: 20px; font-weight: bold; margin: 0;">¡Sabía que dirías que sí! Te amo ❤️</p>
+            
+            <img id="imagen-final" src="" alt="Foto especial">
+            
+            <button id="btnLeeme">📩 Léeme en silencio</button>
+        </div>
+
+        <div id="pantalla-carta">
+            <h2 style="color: #ff6b81; text-align: center;">Para ti...</h2>
+            
+            <div class="texto-carta">
+
+     Hola córazón, se que no he sido la mejor persona a lo largo del tiempo, he cmetido demasiado errores estando a tu lado, y siempre me has hecho ver que puedo ser mejor,
+     no tengo perdón y he hecho demasiadas cosas que te han hecho llora inumerables veces, pero a pesar de todo eso, tu sigues a mi lado, y me has demostrado que el amor es algo que se construye dia a dia, y que no se trata de ser perfecto, sino de querer ser mejor por la persona que amas.
+     Eres la persona mas importante en mi vida, y no me imagino un futuro sin ti, quiero seguir construyendo este amor contigo, quiero seguir aprendiendo a ser mejor para ti, y quiero seguir amandote cada dia mas, gracias por ser mi compañera, mi amiga, mi confidente, y sobre todo, mi amor.
+     Te amo con todo mi corazon, y espero que este dia sea tan especial para ti como lo es para mi, feliz dia de San Valentín mi amor ❤️
+     si tu has llegado hasta acá es porque realmente quieres leer esto, y eso me hace muy feliz, gracias por tomarte el tiempo de leer mis palabras, y espero que te hayan llegado al corazon, te amo mucho mi vida, y espero que este dia sea el inicio de un nuevo capitulo en nuestra historia de amor, es por eso
+     que te pregunto si te gustaria hacer algo especial conmigo, no quiero darte detalles, es algo sencillo, solo quiero que confies en mi y en mis planes.
+            </div>
+            <p style="text-align: center; color: #ff6b81; font-weight: bold;"> Me gustaria mucho que me acompañaras en este dia, espero tu confirmación</p>
+        </div>
+
+    </div>
+
+    <script>
+        // Elementos
+        const btnNo = document.getElementById('btnNo');
+        const btnSi = document.getElementById('btnSi');
+        const btnLeeme = document.getElementById('btnLeeme');
+        
+        const pantallaPregunta = document.getElementById('pantalla-pregunta');
+        const pantallaFoto = document.getElementById('pantalla-foto');
+        const pantallaCarta = document.getElementById('pantalla-carta');
+        const tarjeta = document.getElementById('tarjeta');
+        const imagenFinal = document.getElementById('imagen-final');
+
+        // ---------------------------------------------------------
+        // CAMBIA ESTO POR EL NOMBRE DE TU FOTO
+        // ---------------------------------------------------------
+        const NOMBRE_IMAGEN = "foto.jpeg"; 
+
+
+        // Lógica: Mover botón No
+        function posicionarInicialmente() {
+            const rectTarjeta = tarjeta.getBoundingClientRect();
+            btnNo.style.top = (rectTarjeta.height - 85) + 'px'; 
+            btnNo.style.left = (rectTarjeta.width / 2 + 10) + 'px';
+        }
+        
+        // Ejecutar posicionamiento al cargar la página
+        // Usamos setTimeout para asegurar que los elementos cargaron
+        setTimeout(posicionarInicialmente, 100);
+
+        function moverBoton() {
+            const anchoTarjeta = tarjeta.clientWidth;
+            const altoTarjeta = tarjeta.clientHeight;
+            const anchoBtn = btnNo.clientWidth;
+            const altoBtn = btnNo.clientHeight;
+            const nuevaX = Math.random() * (anchoTarjeta - anchoBtn - 20);
+            const nuevaY = Math.random() * (altoTarjeta - altoBtn - 20);
+            
+            btnNo.style.left = Math.max(0, nuevaX) + 'px';
+            btnNo.style.top = Math.max(0, nuevaY) + 'px';
+        }
+
+        btnNo.addEventListener('mouseenter', moverBoton);
+        btnNo.addEventListener('click', moverBoton);
+
+        // PASO 1: Click en SI
+        btnSi.addEventListener('click', function() {
+            pantallaPregunta.style.display = 'none'; // Oculta pregunta
+            pantallaFoto.style.display = 'flex';     // Muestra foto y botón (Flex para centrar)
+            imagenFinal.src = NOMBRE_IMAGEN;         // Carga imagen
+        });
+
+        // PASO 2: Click en LEEME
+        btnLeeme.addEventListener('click', function() {
+            pantallaFoto.style.display = 'none';     // Oculta foto
+            pantallaCarta.style.display = 'block';   // Muestra carta
+        });
+
+    </script>
+</body>
+</html>
